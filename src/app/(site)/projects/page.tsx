@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Projects } from "@/lib/constants";
+import { visibleProjects } from "@/lib/data/projects";
 import { FilterType, filterProjects } from "@/lib/projectFilters";
 import SideNav from "@/components/projects/SideNav";
 import ProjectGrid from "@/components/projects/ProjectGrid";
@@ -9,7 +9,7 @@ import ProjectGrid from "@/components/projects/ProjectGrid";
 const ProjectsPage = () => {
   const [selectedFilter, setSelectedFilter] = useState<FilterType>("All");
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const filteredProjects = filterProjects(Projects, selectedFilter);
+  const filteredProjects = filterProjects(visibleProjects, selectedFilter);
 
   return (
     <div className="min-h-screen w-full">
@@ -29,7 +29,7 @@ const ProjectsPage = () => {
               My Projects
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground dark:text-gray-400 max-w-3xl">
-              A selection of my best projects, showcasing my skills in web development.
+              Web applications and frontend practice projects, with source code and live previews where available.
             </p>
           </div>
 

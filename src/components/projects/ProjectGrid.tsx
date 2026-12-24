@@ -1,6 +1,4 @@
-"use client";
-
-import { Project } from "@/lib/types";
+import type { Project } from "@/lib/types";
 import ProjectCard from "./ProjectCard";
 
 interface ProjectGridProps {
@@ -20,8 +18,8 @@ const ProjectGrid = ({ projects }: ProjectGridProps) => {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
-      {projects.map((project, index) => (
-        <ProjectCard key={project.name} project={project} index={index} />
+      {projects.map((project) => (
+        <ProjectCard key={project.id} project={project} />
       ))}
     </div>
   );

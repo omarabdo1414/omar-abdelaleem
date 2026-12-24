@@ -1,4 +1,4 @@
-import { StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 
 export type Skill = {
   name: string;
@@ -6,13 +6,27 @@ export type Skill = {
   color?: string; // Optional: for icon color if needed
 };
 
+type ProjectImage = {
+  src: StaticImageData;
+  alt: string;
+};
+
 export type Project = {
+  id: string;
   name: string;
-  techStack: string[]; // List of technologies used
-  description: string[]; // Multiple points describing the project
-  imgURL: string | StaticImageData; // Image URL for the project
-  src: string; // Source code URL
-  liveDemo: string; // Live demo URL
+  category: "Full Stack" | "Frontend" | "Practice";
+  techStack: string[];
+  description: string;
+  sourceUrl: string;
+  image?: ProjectImage;
+  demo?: { url: string; label: string };
+  featured?: boolean;
+  hidden?: boolean;
+  details?: {
+    highlights: { title: string; description: string }[];
+    screenshots?: (ProjectImage & { caption: string; pageUrl: string })[];
+    readmeUrl?: string;
+  };
 };
 
 export type Job = {

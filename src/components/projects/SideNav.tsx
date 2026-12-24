@@ -128,7 +128,7 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
         className={cn(
           "lg:hidden fixed bottom-0 left-0 right-0 z-50",
           "bg-background border-t border-border",
-          "flex flex-row items-center justify-around gap-1 p-2",
+          "grid grid-cols-6 items-center gap-1 p-2",
           "shadow-lg"
         )}
       >
@@ -139,8 +139,7 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
               key={option.id}
               onClick={() => onFilterChange(option.id)}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 p-3 rounded-lg transition-all",
-                "min-w-[60px]",
+                "flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-2 transition-colors",
                 isActive
                   ? "bg-primary/20 text-primary"
                   : "text-muted-foreground hover:bg-accent"

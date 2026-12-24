@@ -10,9 +10,9 @@ function Hero() {
       <div className="home max-md:flex-col max-md:text-center">
         <div className="hero-info max-md:items-center">
           <h1 className="lg:text-5xl text-3xl font-bold">Omar Abd El-Aleem</h1>
-          <p className="text-[16px] lg:text-[18px] text-muted-foreground">Creative Front-End Developer | Building Intuitive Web Experiences</p>
-          <Button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-base font-bold leading-normal tracking-[0.015em] text-white hover:bg-primary/90">
-            <Link href="/projects">
+          <p className="text-[16px] lg:text-[18px] text-muted-foreground">Front-end developer building learning platforms and e-commerce applications with React and Next.js.</p>
+          <Button asChild className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-base font-bold leading-normal tracking-[0.015em] text-white hover:bg-primary/90">
+            <Link href="#projects">
               <span className="truncate">View My Work</span>
             </Link>
           </Button>

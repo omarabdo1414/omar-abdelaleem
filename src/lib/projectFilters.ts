@@ -1,4 +1,4 @@
-import { Project } from "./types";
+import type { Project } from "./types";
 
 export type FilterType = "All" | "Next.js" | "React" | "Full Stack" |"JavaScript" | "HTML/CSS";
 
@@ -22,8 +22,6 @@ export function filterProjects(projects: Project[], filter: FilterType): Project
   }
 
   return projects.filter((project) => {
-    const name = project.name.toLowerCase();
-    const description = project.description.join(" ").toLowerCase();
     const techStack = project.techStack.map((tech) => tech.toLowerCase());
 
     switch (filter) {
@@ -34,14 +32,10 @@ export function filterProjects(projects: Project[], filter: FilterType): Project
         return techStack.some((tech) => tech.includes("react"));
 
       case "HTML/CSS":
-        return techStack.includes("HTML5") || techStack.includes("CSS3");
+        return techStack.includes("html5") || techStack.includes("css3");
 
       case "Full Stack":
-        return (
-          techStack.some((tech) =>
-            ["postgresql", "prisma", "node.js", "express", "supabase"].includes(tech)
-          )
-        );
+        return project.category === "Full Stack";
 
       case "JavaScript":
         return techStack.includes("javascript");

@@ -7,7 +7,7 @@ import SectionTitle from "../common/SectionTitle";
 const Timeline = () => {
   return (
     <div className='my-10'>
-      <SectionTitle title="Experince" />
+      <SectionTitle title="Experience" />
       {Experinces.map((job, index) => (
         <JobCard
           key={index}
