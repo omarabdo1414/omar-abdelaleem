@@ -1,27 +1,41 @@
 import Image from "next/image";
+import Link from "next/link";
+import { FileText, MapPin } from "lucide-react";
+import ProfileImage from "@/public/images/tech/DSC_0629.png";
+import { Button } from "@/components/ui/button";
 
-import ProfileImage from "@/public/images/tech/DSC_0629.png"
-import SectionTitle from "../common/SectionTitle";
-
-const Bio = () => {
+export default function Bio({ heading: Heading }: { heading: "h1" | "h2" }) {
   return (
-        <div className='my-15 ml-10'>
-            <SectionTitle title="About Me" />
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_4fr] ">
-                <div className='flex items-center justify-center py-5 min-h-[180px]'>
-                  <Image src={ProfileImage} alt="Profile" className="object-cover rounded-full w-[200px] h-[200px]" />
-                </div>
-                <div className='flex py-8 px-10 min-h-[180px]'>
-                  <div className="flex flex-col items-start justify-start gap-2">
-                    <div className="max-lg:text-center w-full">
-                      <p className="text-[25px] font-bold  leading-tight tracking-[-0.015em] text-slate-900 dark:text-white">Hello, I&apos;m Omar Abd El-Aleem</p>
-                    </div>
-                    <p className="text-[18px] mt-2 text-base font-normal leading-normal text-slate-600 dark:text-[#92a4c9]">I am a passionate front-end developer with a love for creating beautiful and intuitive user interfaces. My journey into tech started with a fascination for how things work, and it has evolved into a career dedicated to building seamless digital experiences.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-  )
-}
+    <div className="grid items-center gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+      <div>
+        <Heading id="about-me" className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          About me
+        </Heading>
+        <p className="mt-6 max-w-[28ch] text-xl leading-snug font-semibold tracking-tight text-pretty sm:text-2xl lg:text-3xl">
+          I’m Omar Abd El-Aleem, a frontend developer and programming instructor.
+        </p>
+        <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          I build web apps with React and TypeScript. At iSchool, I develop learning applications and
+          teach students to write and debug code through hands-on projects.
+        </p>
+        <Button asChild size="lg" className="mt-6 h-11 rounded-lg text-white">
+          <Link href="/cv">
+            <FileText aria-hidden="true" /> View résumé
+          </Link>
+        </Button>
+      </div>
 
-export default Bio;
+      <figure className="rounded-3xl bg-[#e6ecf8] p-3 dark:bg-[#202d46]">
+        <Image
+          src={ProfileImage}
+          alt="Omar Abd El-Aleem"
+          sizes="(max-width: 767px) calc(100vw - 4rem), (max-width: 1279px) 37vw, 450px"
+          className="aspect-[5/4] w-full rounded-2xl object-cover object-[center_38%]"
+        />
+        <figcaption className="flex items-center gap-2 px-2 pt-3 pb-1 text-sm font-medium text-[#29426d] dark:text-[#d6e4ff]">
+          <MapPin aria-hidden="true" size={16} /> Cairo, Egypt
+        </figcaption>
+      </figure>
+    </div>
+  );
+}

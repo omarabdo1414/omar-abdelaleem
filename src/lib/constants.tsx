@@ -1,39 +1,39 @@
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaGitAlt, FaGithub, FaNodeJs, FaPython } from "react-icons/fa";
-import { SiTypescript, SiNextdotjs, SiTailwindcss, SiRedux, SiPostgresql } from "react-icons/si";
-import { DiResponsive } from "react-icons/di";
-import { Skill, Job } from "./types";
+import type { Job } from "./types";
 
-
-export const Skills: Skill[] = [
-  { name: "HTML5", icon: <FaHtml5 color="#E34F26" size={90} /> },
-  { name: "CSS3", icon: <FaCss3Alt color="#0065f4" size={90} /> },
-  { name: "JavaScript", icon: <FaJs color="#F7DF1E" size={90} /> },
-  { name: "TypeScript", icon: <SiTypescript color="#3178C6" size={90} /> },
-  { name: "React.js", icon: <FaReact color="#61DAFB" size={90} /> },
-  { name: "Redux", icon: <SiRedux color="#764ABC" size={90} /> },
-  { name: "Next.js", icon: <SiNextdotjs size={90} /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss color="#38BDF8" size={90} /> },
-  { name: "Responsive", icon: <DiResponsive color="#38BDF8" size={90} /> },
-  { name: "Git", icon: <FaGitAlt color="#F05032" size={90} /> },
-  { name: "GitHub", icon: <FaGithub size={90} /> },
-  { name: "Python", icon: <FaPython color="#4B8BBE" size={90} /> },
-  { name: "Node.js", icon: <FaNodeJs color="#339933" size={90} /> },
-  { name: "PostgreSQL", icon: <SiPostgresql color="#336791" size={90} /> },
+export const skillGroups = [
+  {
+    label: "Frontend",
+    skills: ["JavaScript", "TypeScript", "React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Responsive design"],
+  },
+  {
+    label: "State and forms",
+    skills: ["Redux Toolkit", "Zustand", "Formik"],
+  },
+  {
+    label: "Backend and tools",
+    skills: ["Node.js", "PostgreSQL", "Prisma", "Strapi", "Python", "Git", "GitHub"],
+  },
 ];
 
-
-export const Experinces : Job[] = [
+export const experiences: Job[] = [
   {
-    title: "Software Engineer / Instructor",
+    title: "Coding Instructor",
     company: "iSchool",
-    date: "Aug 2024 - Present",
-    description: "Developed interactive educational web applications using React and TypeScript to enhance student learning. Mentored students in Python, C++, and JavaScript through project-based teaching.",
+    location: "Cairo, Egypt",
+    date: "Aug 2024 – Present",
+    highlights: [
+      "Teach JavaScript to 100+ students, from the fundamentals up to closures, the event loop, Promises, async/await and prototypes, mostly through live coding and hands-on exercises.",
+      "Build interactive web apps for class so students can learn from real, working code.",
+    ],
   },
   {
-    title: "Embedded Software Engineer",
+    title: "Software Engineer",
     company: "Robotics Corner",
-    date: "Jun 2023 - Aug 2024",
-    description: "Built embedded C++ systems. Collaborated on robotics interfaces and system optimization.",
+    location: "Cairo, Egypt",
+    date: "Jun 2023 – Aug 2024",
+    highlights: [
+      "Improved the performance of embedded C++ systems by 20% through profiling and smarter resource management.",
+      "Worked with a cross-functional team on robotics control interfaces and system optimization, applying OOP and clean-code principles.",
+    ],
   },
-  
 ];

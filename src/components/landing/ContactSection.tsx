@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Linkedin, Github } from 'lucide-react';
+import { ArrowUpRight, Mail, Linkedin, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { sendEmail } from '@/lib/resend';
 import { useRef, useState } from 'react';
@@ -10,6 +10,14 @@ type FormState = {
   isSuccess: boolean;
   error: string | null;
 };
+
+const contactLinks = [
+  { label: 'Email', detail: 'oabdo6063@gmail.com', href: 'mailto:oabdo6063@gmail.com', icon: Mail },
+  { label: 'LinkedIn', detail: 'Omar Abd El-Aleem Ahmed', href: 'https://www.linkedin.com/in/omar-abd-el-aleem/', icon: Linkedin, external: true },
+  { label: 'GitHub', detail: 'Omar Abdo', href: 'https://github.com/omarabdo1414', icon: Github, external: true },
+];
+
+const fieldClassName = 'w-full rounded-md border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring';
 
 const ContactSection = () => {
   const [formState, setFormState] = useState<FormState>({
@@ -65,7 +73,7 @@ const ContactSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="bg-card rounded-lg p-6 shadow-lg">
+          <div className="rounded-xl border border-border bg-card p-6 shadow-lg">
             {formState.isSuccess && (
               <div className="mb-6 p-4 bg-green-100 text-green-800 rounded-md">
                 Message sent successfully! I&apos;ll get back to you soon.
@@ -85,7 +93,7 @@ const ContactSection = () => {
                   type="text"
                   id="name"
                   name="name"
-                  className="w-full px-4 py-2 rounded-md border border-input bg-background text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+                  className={fieldClassName}
                   placeholder="Your name"
                 />
               </div>
@@ -98,7 +106,7 @@ const ContactSection = () => {
                   type="email"
                   id="email"
                   name="email"
-                  className="w-full px-4 py-2 rounded-md border border-input bg-background text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+                  className={fieldClassName}
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -111,7 +119,7 @@ const ContactSection = () => {
                   type="text"
                   id="subject"
                   name="subject"
-                  className="w-full px-4 py-2 rounded-md border border-input bg-background text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+                  className={fieldClassName}
                   placeholder="How can I help you?"
                 />
               </div>
@@ -124,7 +132,7 @@ const ContactSection = () => {
                   id="message"
                   name="message"
                   rows={4}
-                  className="w-full px-4 py-2 rounded-md border border-input bg-background text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+                  className={fieldClassName}
                   placeholder="Your message here..."
                 ></textarea>
               </div>
@@ -139,58 +147,26 @@ const ContactSection = () => {
             </form>
           </div>
 
-          {/* Contact Information */}
           <div>
-            <h3 className="text-xl font-semibold mb-6 text-foreground">Other Ways to Reach Me</h3>
-            
-            <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="bg-primary/10 p-3 rounded-full">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">Email</h4>
-                  <a href="mailto:oabdo6063@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors">
-                    oabdo6063@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="bg-primary/10 p-3 rounded-full">
-                  <Linkedin className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">LinkedIn</h4>
-                  <a 
-                    href="https://www.linkedin.com/in/omar-abd-el-aleem/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    Omar Abd El-Aleem Ahmed
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="bg-primary/10 p-3 rounded-full">
-                  <Github className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">GitHub</h4>
-                  <a 
-                    href="https://github.com/omarabdo1414" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    Omar Abdo
-                  </a>
-                </div>
-              </div>
-            </div>
-
+            <h3 className="mb-4 text-xl font-semibold text-foreground">Other ways to reach me</h3>
+            <ul className="space-y-3">
+              {contactLinks.map(({ label, detail, href, icon: Icon, external }) => (
+                <li key={href}>
+                  <Button asChild variant="outline" className="h-auto w-full justify-start gap-3 rounded-xl border-border bg-card px-4 py-3 text-start whitespace-normal dark:border-border dark:bg-card dark:hover:bg-accent">
+                    <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-blue-700 dark:text-blue-300">
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{label}</span>
+                        <span className="block wrap-break-word text-sm text-muted-foreground">{detail}</span>
+                      </span>
+                      {external && <ArrowUpRight aria-hidden="true" className="text-muted-foreground" />}
+                    </a>
+                  </Button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

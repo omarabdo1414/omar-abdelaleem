@@ -1,24 +1,17 @@
-
-import { Experinces } from "@/lib/constants";
+import { experiences } from "@/lib/constants";
 import JobCard from "./jobCard";
 
-import SectionTitle from "../common/SectionTitle";
-
-const Timeline = () => {
+export default function Timeline({ heading: Heading }: { heading: "h2" | "h3" }) {
   return (
-    <div className='my-10'>
-      <SectionTitle title="Experience" />
-      {Experinces.map((job, index) => (
-        <JobCard
-          key={index}
-          title={job.title}
-          company={job.company}
-          date={job.date}
-          description={job.description}
-        />
-      ))}
-    </div>
-  )
+    <section aria-labelledby="about-experience">
+      <Heading id="about-experience" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        Experience
+      </Heading>
+      <ol className="mt-6 space-y-7 border-s border-[#c5d2eb] dark:border-[#415479]">
+        {experiences.map((job) => (
+          <JobCard key={job.company} {...job} />
+        ))}
+      </ol>
+    </section>
+  );
 }
-
-export default Timeline;

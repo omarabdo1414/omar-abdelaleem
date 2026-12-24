@@ -78,9 +78,9 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: #101622;
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: #1a2437;
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
@@ -88,14 +88,14 @@
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted: #222f46;
+  --muted-foreground: #aebcd2;
+  --accent: #293a56;
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: #2d3c56;
+  --input: #435673;
+  --ring: #91b5ff;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -152,7 +152,7 @@ body::after {
 }
 
 html.dark body {
-  background-color: #101622; /* Dark mode background */
+  background-color: var(--background);
   color: white;
 }
 
@@ -170,27 +170,16 @@ html.dark #navbar {
   backdrop-filter: blur(15px);
 }
 
-.exp::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: rgba(255, 255, 255, 0.1);
-  width: 2px;
-  height: 100%;
-  left: -60px;
-  top: 45px;
-}
-
 @layer components {
+  .content-container,
   .section-container {
-    @apply max-w-7xl mx-auto px-6 sm:px-8 my-20;
+    @apply max-w-7xl mx-auto px-6 sm:px-8;
+  }
+  .section-container {
+    @apply my-20;
   }
   .hero-info {
     @apply flex flex-col items-start justify-center gap-5 max-md:text-center
-  }
-  .skill-card {
-    @apply flex flex-col items-center justify-center p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all hover:translate-y-[-5px] ease-in-out duration-300 cursor-pointer;
   }
   .btn {
     @apply flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-base font-bold leading-normal tracking-[0.015em] text-white hover:bg-primary/90

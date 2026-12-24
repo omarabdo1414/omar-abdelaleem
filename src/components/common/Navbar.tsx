@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link"
-import { Code2Icon, List as ListIcon, X as CloseIcon } from "lucide-react";
+import { List as ListIcon, X as CloseIcon } from "lucide-react";
 import { Button } from "../ui/button"
 
 import { useState } from "react"
@@ -25,45 +25,27 @@ const Navbar = () => {
         title: "About",
         href: "/about",
       },
-      {
-        id: "contact",
-        title: "Contact",
-        href: "/contact",
-      },
     ];
 
     return (
         <>
         {/* Desktop View */}
-        <nav className="shadow-lg flex justify-center items-center" id="navbar">
-            <div className="container flex md:justify-around justify-between py-5 max-md:px-5 dark:border-b dark:border-[#818183]">
-                <Link href="/" className="flex items-center justify-center">
-                    <div className="logo flex items-center justify-center gap-4 dark:text-white">
-                        <Code2Icon className="lg:w-10 lg:h-10" color="#135bec" />
-                        <h3 className="dark:text-white lg:text-2xl text-lg font-semibold [word-spacing:-4px]">Omar Abdo</h3>
-                    </div>
+        <nav className="shadow-lg" id="navbar">
+            <div className="content-container flex items-center justify-between py-5 dark:border-b dark:border-[#818183]">
+                <Link href="/" className="flex items-center text-lg font-semibold dark:text-white lg:text-2xl">
+                    Omar Abdo
                 </Link>
                 <div className="md:nav-list md:flex md:items-center md:gap-15 hidden">
                     <ul className="flex lg:gap-15 gap-8 items-center">
-                        {
-                          Routes.map((route) => {
-                            return (
-                              <Link href={route.href} key={route.id}>
-                                <li className="dark:text-white text-lg" >
-                                    {route.title}    
-                                </li>
-                              </Link>
-                            );
-                          })
-                        }
+                        {Routes.map((route) => (
+                          <li className="text-lg dark:text-white" key={route.id}>
+                            <Link href={route.href}>{route.title}</Link>
+                          </li>
+                        ))}
                     </ul>
-                    <div className="flex min-w-[84px] cursor-pointer items-center justify-center">
-                        <Button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-base font-bold leading-normal tracking-[0.015em] text-white hover:bg-primary/90">
-                            <Link href="/contact">
-                                <span className="truncate">Hire Me</span>
-                            </Link>
-                        </Button>
-                    </div>
+                    <Button asChild className="h-12 rounded-lg px-5 text-base font-bold text-white">
+                        <Link href="/contact">Contact</Link>
+                    </Button>
                 </div>
                 <Button className="block md:hidden cursor-pointer" onClick={() => {
                       setOpen(true);
@@ -99,12 +81,9 @@ const Navbar = () => {
             </ul>
 
             {/* Button */}
-            <Button
-              className="overflow-hidden rounded-lg h-12 px-5 bg-primary text-base font-bold text-white hover:bg-primary/90"
-              onClick={() => setOpen(false)}
-            >
-              <Link href="/contact">
-                <span className="truncate">Hire Me</span>
+            <Button asChild className="h-12 rounded-lg px-5 text-base font-bold text-white">
+              <Link href="/contact" onClick={() => setOpen(false)}>
+                Contact
               </Link>
             </Button>
           </div>

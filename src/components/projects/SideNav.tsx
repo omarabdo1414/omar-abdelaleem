@@ -54,7 +54,7 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
         className={cn(
           "transition-all duration-300 ease-in-out",
           "hidden lg:flex lg:fixed lg:left-0 lg:z-40 lg:flex-col",
-          "bg-[#f0f0f0] dark:bg-[#101622] border-r border-t border-border",
+          "bg-[#f0f0f0] dark:bg-background border-r border-t border-border",
           isOpen ? "lg:w-64" : "lg:w-16"
         )}
         style={{
@@ -95,8 +95,8 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
                     "text-foreground dark:text-white",
                     isOpen ? "justify-start" : "justify-center",
                     isActive
-                      ? "bg-primary/20 border border-primary/50 dark:bg-primary/20"
-                      : "hover:bg-accent dark:hover:bg-white/5 border border-transparent"
+                      ? "border border-primary/50 bg-primary/20 dark:border-border dark:bg-muted"
+                      : "border border-transparent hover:bg-accent"
                   )}
                   aria-label={`Filter by ${option.label}`}
                   aria-pressed={isActive}
@@ -104,7 +104,7 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
                 >
                   <span className={cn(
                     "shrink-0",
-                    isActive ? "text-primary" : "text-muted-foreground"
+                    isActive ? "text-primary dark:text-blue-300" : "text-muted-foreground"
                   )}>
                     {filterIcons[option.id]}
                   </span>
@@ -141,7 +141,7 @@ const SideNav = ({ selectedFilter, onFilterChange, isOpen, onToggle }: SideNavPr
               className={cn(
                 "flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-2 transition-colors",
                 isActive
-                  ? "bg-primary/20 text-primary"
+                  ? "bg-primary/20 text-primary dark:bg-muted dark:text-blue-300"
                   : "text-muted-foreground hover:bg-accent"
               )}
               aria-label={`Filter by ${option.label}`}
